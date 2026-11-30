@@ -56,6 +56,8 @@ To select an actual older executable, run `npm run test:runtime -- --node /path/
 
 `lint` requires zero ESLint/TypeScript warnings; `format:check` checks Prettier formatting
 for maintained JS/TS, JSON and CI configuration. Both run in verify and CI.
+Git attributes keep text checkouts on LF to match Prettier, including when Windows Git enables `core.autocrlf`. Retained `.tgz` comparison fixtures stay binary.
+
 Generated package files and canonical Markdown examples retain their generator-owned
 format. `format` applies the same configuration.
 

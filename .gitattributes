@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Preserve compressed comparison fixtures byte for byte.
+*.tgz binary

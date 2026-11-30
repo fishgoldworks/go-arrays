@@ -1,0 +1,26 @@
+/**
+ * Adds a list of values or one non-array value to the end of an array.
+ *
+ * An array is always a list of values; use `append` or an outer array to append an array-valued item.
+ * Source length is captured once, self-appending is supported, and source holes become explicit
+ * `undefined`. Values are read between writes, not snapshotted. In TypeScript, bulk values must be safe
+ * both as data and as any statically possible expanded array; use `append` or an outer array for
+ * ambiguous array-like/object data. Inferred union destinations require values valid for every member.
+ *
+ * Returned TypeScript aliases preserve destination alternatives and widen mutable tuples to element arrays.
+ * They do not make native array-method typing universally sound; see the migration notes.
+ *
+ * @param array The actual array to update in place.
+ * @param values An array of values to add, or one non-array value. An array-valued item needs an outer
+ * array.
+ * @returns The same input array, updated in place.
+ * @throws {TypeError} When an invalid mutation target or invalid observable length.
+ * @throws {RangeError} if the resulting array would exceed the maximum array length.
+ * @throws Errors from callbacks, accessors or proxies propagate, as do failed writes. Earlier
+ * mutations are not rolled back.
+ * @example
+ * A.appendAll([1], [2, 3]);      // => [1, 2, 3]
+ * @see https://github.com/fishgoldworks/go-arrays/blob/master/docs/API.md#appendallarray-values
+ */
+import { appendAll } from '../index.js';
+export = appendAll;

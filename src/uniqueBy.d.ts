@@ -1,0 +1,26 @@
+/**
+ * Returns the first present value for each selected key.
+ *
+ * Keys use SameValueZero: `NaN` and signed zeros match; object and function keys use identity.
+ * Selectors run once per present source item. Absent positions are skipped, but inherited indexed
+ * values are visited. Callbacks are synchronous, are not awaited and receive `(value, originalIndex,
+ * originalCollection)` with `this` bound to the original collection. The starting length is captured:
+ * later value changes can be seen, but appended positions are not visited.
+ *
+ * Selectors are invoked directly, ignoring their own `call` property. Array results create own data
+ * entries even over inherited numeric setters or readonly slots.
+ *
+ * @param array The non-function array-like input, with an integer length from `0` through `2^32 - 1`.
+ * @param keySelector A synchronous function called with `(value, index, array)` and `this` bound to
+ * the original input. Computes one key per present item.
+ * @returns A new dense array of first representatives in source order, retaining original item
+ * references.
+ * @throws {TypeError} When an invalid array-like input or invalid observable length.
+ * @throws {TypeError} When an invalid callback or rule configuration.
+ * @throws Errors from callbacks, accessors or proxies propagate.
+ * @example
+ * A.uniqueBy([{ id: 7, name: 'First' }, { id: 8 }, { id: 7, name: 'Later' }], user => user.id);  // => [{ id: 7, name: 'First' }, { id: 8 }]
+ * @see https://github.com/fishgoldworks/go-arrays/blob/master/docs/API.md#uniquebyarray-keyselector
+ */
+import { uniqueBy } from '../index.js';
+export = uniqueBy;

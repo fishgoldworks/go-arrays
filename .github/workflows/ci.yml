@@ -1,0 +1,91 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['22.16.0', '24.20.0']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: npm run verify:all
+      - name: Check generated documentation
+        run: git diff --exit-code -- README.md docs/API.md
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '24.20.0'
+        with:
+          name: consumer-tarball
+          path: artifacts/*.tgz
+          if-no-files-found: error
+  consumer-runtime:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { node: '8.0.0', esm: '' }
+          - { node: '8.17.0', esm: '' }
+          - { node: '10.0.0', esm: '' }
+          - { node: '12.17.0', esm: '--esm' }
+          - { node: '13.0.0', esm: '' }
+          - { node: '13.7.0', esm: '--esm' }
+          - { node: '14.0.0', esm: '--esm' }
+          - { node: '16.0.0', esm: '--esm' }
+          - { node: '24', esm: '--esm' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: consumer-tarball
+          path: artifacts
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Save consumer executable
+        run: echo "CONSUMER_NODE=$(node -p 'process.execPath')" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Test the verified tarball without rebuilding
+        run: npm run test:runtime -- --node "$CONSUMER_NODE" --tarball artifacts/go-arrays-1.0.0.tgz ${{ matrix.esm }}
+
+  typescript-compatibility:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        typescript: ['5.3.3', '5.8.3', '6.0.3', '7.0.2']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: consumer-tarball
+          path: artifacts
+      - name: Install isolated compiler and the verified candidate
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/type-compiler" --ignore-scripts --no-audit --no-fund --package-lock=false typescript@${{ matrix.typescript }}
+          npm install --prefix "$RUNNER_TEMP/type-consumer" --offline --ignore-scripts --no-audit --no-fund --package-lock=false "$PWD"/artifacts/*.tgz
+      - name: Check shared inference and rejection fixtures
+        run: npm run test:types -- --compiler "${{ runner.temp }}/type-compiler/node_modules/typescript/lib/tsc.js" --package "${{ runner.temp }}/type-consumer/node_modules/go-arrays"

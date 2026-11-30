@@ -1,0 +1,32 @@
+/**
+ * Removes the first literal or predicate match from an array.
+ *
+ * An array target is one literal value. Bare functions are predicates; use `literal` for function
+ * data. Positions before a forward `fromIndex` remain untouched. Retained positions stay in source
+ * order and retain holes where applicable. Callbacks are synchronous, are not awaited and receive
+ * `(value, originalIndex, originalCollection)` with `this` bound to the original collection. The
+ * starting length is captured: later value changes can be seen, but appended positions are not
+ * visited.
+ *
+ * After matching, removal uses the current array length. Native splice/copyWithin delegates may
+ * read length again; a Proxy that changes its reported length between reads has no
+ * single-snapshot guarantee. TypeScript keeps destination alternatives in callback and return
+ * types; tuple lengths and subclass-only members are not promised after removal.
+ *
+ * @param array The actual array to update in place.
+ * @param target One literal or synchronous predicate. An array is literal; use `literal(fn)` for
+ * function data.
+ * @param [fromIndex] The finite safe-integer starting position; negative indexes are relative to
+ * length. Defaults to `0`.
+ * @returns The same input array, updated in place.
+ * @throws {TypeError} When an invalid mutation target or invalid observable length.
+ * @throws {TypeError} When nonnumeric index, range or size arguments; `RangeError` for non-finite,
+ * fractional or unsafe integers.
+ * @throws Errors from callbacks, accessors or proxies propagate, as do failed writes. Earlier
+ * mutations are not rolled back.
+ * @example
+ * A.remove([1, 2, 1], 1);        // => [2, 1]
+ * @see https://github.com/fishgoldworks/go-arrays/blob/master/docs/API.md#removearray-target-fromindex
+ */
+import { remove } from '../index.js';
+export = remove;

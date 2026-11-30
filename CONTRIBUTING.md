@@ -3,6 +3,8 @@
 Use the contributor default in `.nvmrc` (Node.js 24.20.0). CI also checks the
 Node.js 22.16 contributor floor on Windows and Linux. Contributor tooling requires
 Node.js 22.16 or later; published CommonJS consumers need Node.js 8.0.0 or later.
+CI pins Ubuntu 24.04 because the locked Playwright 1.57 browser installer does not
+support Ubuntu 26.04; Windows coverage remains on the current hosted image.
 
 ```sh
 npm ci

@@ -9,7 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # The pinned Playwright version does not support Ubuntu 26.04.
+        os: [ubuntu-24.04, windows-latest]
         node: ['22.16.0', '24.20.0']
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -23,14 +24,14 @@ jobs:
       - name: Check generated documentation
         run: git diff --exit-code -- README.md docs/API.md
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: matrix.os == 'ubuntu-latest' && matrix.node == '24.20.0'
+        if: matrix.os == 'ubuntu-24.04' && matrix.node == '24.20.0'
         with:
           name: consumer-tarball
           path: artifacts/*.tgz
           if-no-files-found: error
   consumer-runtime:
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -66,7 +67,7 @@ jobs:
 
   typescript-compatibility:
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       matrix:

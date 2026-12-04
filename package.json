@@ -1,24 +1,84 @@
 {
-    "name": "go-arrays",
-    "description": "Array utilities",
-    "author": "Michael Ko",
-    "email": "koyote130708@gmail.com",
-    "version": "0.0.1",
-    "license": "GNU LGPLv3",
-    "keywords": ["array", "utilities"],
-    "main": "index.js",
-    "scripts": {
-        "test": "mocha -u tdd test/ArraysTest.js",
-		"test-coverage": "nyc --reporter=html mocha -u tdd test/ArraysTest.js",
-        "doc": "documentation build src/Arrays.js -f md -o README.md",
-        "doc-html": "documentation build src/Arrays.js -f html -o docs"
-    },
-    "dependencies": {
-    },
-    "devDependencies": {
-        "chai": "^3.5.0",
-        "mocha": "^3.1.2",
-        "documentation": "^13.2.5"
-    },
-    "engine": "node >= 0.10"
+  "name": "go-arrays",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JavaScript utilities for searching and copying arrays, grouping items and editing arrays in place.",
+  "license": "MIT",
+  "author": {
+    "name": "fishgoldworks",
+    "url": "https://github.com/fishgoldworks"
+  },
+  "keywords": [
+    "array",
+    "array-like",
+    "array-search",
+    "array-copy",
+    "group-by",
+    "key-by",
+    "multi-key-sort",
+    "deduplication",
+    "array-chunk",
+    "array-partition",
+    "array-flatten",
+    "array-mutation",
+    "multiset",
+    "nested-properties"
+  ],
+  "homepage": "https://github.com/fishgoldworks/go-arrays",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fishgoldworks/go-arrays.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fishgoldworks/go-arrays/issues"
+  },
+  "type": "commonjs",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "docs": "node scripts/docs.js",
+    "pack:package": "node scripts/pack-package.js",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "test": "node scripts/test.js",
+    "test:docs": "node scripts/lib/check-library-readme.cjs --repository . && node scripts/docs.js --check && node scripts/run-node-tests.js scripts/docs.test.js test/documentation.test.js && node scripts/test-examples.js",
+    "test:types": "node scripts/test-types.js",
+    "test:build": "node scripts/run-node-tests.js scripts/build.test.js && node scripts/run-node-tests.js scripts/build.falsy.test.js && node scripts/run-node-tests.js scripts/test-pack-workflow.js",
+    "test:tooling": "node scripts/run-node-tests.js scripts/test-verification.js scripts/readability.test.mjs scripts/test-types.test.js benchmarks/benchmark-collections.test.js",
+    "test:artifacts": "node scripts/test-artifacts.js && node scripts/run-node-tests.js scripts/test-browser-bundles.cjs",
+    "test:runtime": "node scripts/test-runtime.js",
+    "test:package": "node scripts/test-package.js",
+    "test:release": "node scripts/run-node-tests.js scripts/test-release.js",
+    "test:browser": "node scripts/test-browser-distribution.cjs",
+    "test:esm": "node scripts/test.js --import ./scripts/esm-setup.mjs",
+    "test:esm-context": "node --experimental-vm-modules scripts/test-esm-context.js",
+    "test:mutations": "node scripts/test-mutations.js",
+    "test:mutations:types": "node scripts/test-type-mutations.js",
+    "test:syntax": "node scripts/test-syntax.js",
+    "coverage": "node scripts/test.js --coverage",
+    "coverage:esm": "node scripts/test.js --coverage-esm",
+    "verify": "node scripts/verify.js",
+    "verify:all": "node scripts/verify.js --all",
+    "benchmark": "node scripts/benchmark.js",
+    "prepack": "node scripts/root-package-guard.js",
+    "prepublishOnly": "node scripts/root-package-guard.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "5.10.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.11.0",
+    "eslint-plugin-jsdoc": "63.3.3",
+    "globals": "16.5.0",
+    "playwright": "1.57.0",
+    "prettier": "3.9.6",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.70.1"
+  },
+  "overrides": {
+    "minimatch": "11.0.8"
+  }
 }

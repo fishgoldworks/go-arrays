@@ -1,0 +1,29 @@
+/**
+ * Returns the first occurrence of each value, using structural equality or a custom comparison function.
+ *
+ * Default structural comparison supports arrays, plain objects, dates and regular expressions, including
+ * cycles and shared-reference topology. Other instances compare by identity. `NaN` deduplicates and signed
+ * zeros match. Holes become `undefined`. A custom comparator uses runtime truthiness and is not awaited;
+ * TypeScript requires a `boolean` result. This is not a general-purpose deep-equality engine.
+ *
+ * Arrays and nonarrays are distinct even with the same prototype. Supported graph traversal and
+ * representative lists create own entries, bypassing inherited numeric setters and readonly slots.
+ * Comparators receive `(retainedRepresentative, candidate)` with an `undefined` receiver (bound functions
+ * retain their bound receiver). A comparator requiring object state must be bound or use a closure.
+ *
+ * If a supported RegExp flag has no intrinsic getter at import time, regular expressions compare by
+ * identity. Flags unsupported by the engine do not prevent structural comparison.
+ *
+ * @param array The non-function array-like input, with an integer length from `0` through `2^32 - 1`.
+ * @param [equals] A synchronous comparison of `(retainedRepresentative, candidate)`. Truthy results skip
+ * the candidate; TypeScript requires `boolean`.
+ * @returns A new dense array of first representatives, retaining original item references.
+ * @throws {TypeError} If `array` is not a supported array-like value, or an observed `length` is invalid.
+ * @throws {TypeError} If `equals` is defined but is not a function.
+ * @throws Errors from callbacks, accessors or proxies propagate.
+ * @example
+ * A.unique([{ id: 1 }, { id: 1 }, { id: 2 }]);   // => [{ id: 1 }, { id: 2 }]
+ * @see https://github.com/fishgoldworks/go-arrays/blob/master/docs/API.md#uniquearray-equals
+ */
+import { unique } from '../index.js';
+export = unique;

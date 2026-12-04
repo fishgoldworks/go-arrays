@@ -1,3 +1,26 @@
-nbproject
-node_modules
-**/.tmp
+# Dependencies and package-manager state
+node_modules/
+
+# Generated distributions and documentation
+/artifacts/
+/package/
+
+# Build staging and temporary files
+.tmp/
+/.go-arrays-build-*/
+temp/
+
+# Coverage and local test results
+/baseline/
+/comparison.json
+/coverage/
+
+# Package archives
+*.tgz
+!/benchmarks/go-arrays-0.3.1.tgz
+!/benchmarks/go-arrays-0.3.2.tgz
+!/benchmarks/go-arrays-0.3.3.tgz
+!/benchmarks/go-arrays-0.3.7.tgz
+
+# Editor and operating-system files
+.DS_Store

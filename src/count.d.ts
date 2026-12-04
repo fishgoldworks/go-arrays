@@ -1,0 +1,27 @@
+/**
+ * Counts values matching a literal target or predicate.
+ *
+ * An array target is one literal value. A bare function is a synchronous predicate; use `literal(fn)` to
+ * match a function by identity. Literal matching uses `===` and skips holes; predicates can observe holes
+ * as `undefined`. Callbacks are synchronous, are not awaited and receive `(value, originalIndex,
+ * originalCollection)` with `this` bound to the original collection. The starting length is captured: later
+ * value changes can be seen, but appended positions are not visited.
+ *
+ * Predicates are invoked directly, without reading their `call` property.
+ *
+ * @param array The non-function array-like input, with an integer length from `0` through `2^32 - 1`.
+ * @param target One literal or synchronous predicate. An array is literal; use `literal(fn)` for function
+ * data.
+ * @param [fromIndex] The finite safe-integer starting position; negative indexes are relative to length.
+ * Defaults to `0`.
+ * @returns The number of matching positions; `0` when there are no matches.
+ * @throws {TypeError} If `array` is not a supported array-like value, or an observed `length` is invalid.
+ * @throws {TypeError} If an index is not a number.
+ * @throws {RangeError} If an index is not a safe integer.
+ * @throws Errors from callbacks, accessors or proxies propagate.
+ * @example
+ * A.count([1, 2, 1], 1);         // => 2
+ * @see https://github.com/fishgoldworks/go-arrays/blob/master/docs/API.md#countarray-target-fromindex
+ */
+import { count } from '../index.js';
+export = count;

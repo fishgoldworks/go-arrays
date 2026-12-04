@@ -24,3 +24,6 @@ temp/
 
 # Editor and operating-system files
 .DS_Store
+
+# Local diagnostic logs
+*.log

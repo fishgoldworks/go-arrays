@@ -2,7 +2,7 @@
   "name": "go-arrays",
   "version": "1.0.0",
   "private": true,
-  "description": "JavaScript utilities for searching, editing, grouping and sorting array items.",
+  "description": "Array utilities for searching, editing, grouping and sorting.",
   "license": "MIT",
   "author": {
     "name": "fishgoldworks",

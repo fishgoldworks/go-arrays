@@ -77,8 +77,8 @@ const mutations = [
   [
     'find loses concrete guard narrowing',
     'index.d.ts',
-    'function find<T, S extends CollectionValue<A>, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: A,\n    target: (this: A, value: CollectionValue<A>, index: number, array: A) => value is S,\n    fromIndex?: number\n  ): S | undefined;',
-    'function find<T, S extends CollectionValue<A>, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: A,\n    target: (this: A, value: CollectionValue<A>, index: number, array: A) => value is S,\n    fromIndex?: number\n  ): CollectionValue<A> | undefined;',
+    'function find<T, S extends CollectionValue<A>, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: NonCallableCollection<A>,\n    target: (this: A, value: CollectionValue<A>, index: number, array: A) => value is S,\n    fromIndex?: number\n  ): S | undefined;',
+    'function find<T, S extends CollectionValue<A>, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: NonCallableCollection<A>,\n    target: (this: A, value: CollectionValue<A>, index: number, array: A) => value is S,\n    fromIndex?: number\n  ): CollectionValue<A> | undefined;',
     false,
     /Unused '@ts-expect-error'|does not satisfy the constraint 'true'|No overload matches this call|not assignable/
   ],
@@ -287,24 +287,24 @@ const mutations = [
   [
     'map loses numeric-keyed record inference',
     'index.d.ts',
-    'function map<A extends ArrayLike<unknown>, R>(array: A, fn: CollectionCallback<A, R>): R[];',
-    'function map<A extends ArrayLike<unknown>, R>(array: A, fn: Callback<A[number], R, A>): R[];',
+    'function map<A extends ArrayLike<unknown>, R>(array: NonCallableCollection<A>, fn: CollectionCallback<A, R>): R[];',
+    'function map<A extends ArrayLike<unknown>, R>(array: NonCallableCollection<A>, fn: Callback<A[number], R, A>): R[];',
     false,
     /does not satisfy the constraint 'true'|Type 'unknown'|Unused '@ts-expect-error'|No overload matches/
   ],
   [
     'forEach loses numeric-keyed record inference',
     'index.d.ts',
-    'function forEach<A extends ArrayLike<unknown>>(array: A, fn: CollectionCallback<A, unknown>): A;',
-    'function forEach<A extends ArrayLike<unknown>>(array: A, fn: Callback<A[number], unknown, A>): A;',
+    'function forEach<A extends ArrayLike<unknown>>(array: NonCallableCollection<A>, fn: CollectionCallback<A, unknown>): A;',
+    'function forEach<A extends ArrayLike<unknown>>(array: NonCallableCollection<A>, fn: Callback<A[number], unknown, A>): A;',
     false,
     /does not satisfy the constraint 'true'|Type 'unknown'|Unused '@ts-expect-error'|No overload matches/
   ],
   [
     'partition loses numeric-keyed record inference',
     'index.d.ts',
-    'function partition<A extends ArrayLike<unknown>>(array: A, predicate: CollectionCallback<A, unknown>): [CollectionValue<A>[], CollectionValue<A>[]];',
-    'function partition<A extends ArrayLike<unknown>>(array: A, predicate: Predicate<A[number], A>): [A[number][], A[number][]];',
+    'function partition<A extends ArrayLike<unknown>>(array: NonCallableCollection<A>, predicate: CollectionCallback<A, unknown>): [CollectionValue<A>[], CollectionValue<A>[]];',
+    'function partition<A extends ArrayLike<unknown>>(array: NonCallableCollection<A>, predicate: Predicate<A[number], A>): [A[number][], A[number][]];',
     false,
     /does not satisfy the constraint 'true'|Type 'unknown'|Unused '@ts-expect-error'|No overload matches/
   ],
@@ -383,8 +383,8 @@ const mutations = [
   [
     'optional depth loses default case',
     'index.d.ts',
-    'function flat<T, D extends number | undefined>(\n    array: ArrayLike<T>,\n    depth: D\n  ): FlatValue<T, D extends undefined ? 1 : Exclude<D, undefined>>[];',
-    'function flat<T, D extends number | undefined>(\n    array: ArrayLike<T>,\n    depth?: D\n  ): FlatValue<T, D extends undefined ? 1 : Exclude<D, undefined>>[];',
+    'function flat<T, D extends number | undefined, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: ArrayLike<T> & NonCallableCollection<A>,\n    depth: D\n  ): FlatValue<T, D extends undefined ? 1 : Exclude<D, undefined>>[];',
+    'function flat<T, D extends number | undefined, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: ArrayLike<T> & NonCallableCollection<A>,\n    depth: D\n  ): FlatValue<T, Exclude<D, undefined>>[];',
     false,
     /does not satisfy the constraint 'true'/
   ],
@@ -407,8 +407,8 @@ const mutations = [
   [
     'partition loses negative narrowing',
     'index.d.ts',
-    'function partition<T, S extends CollectionValue<A>, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: A,\n    predicate: (this: A, value: CollectionValue<A>, index: number, array: A) => value is S\n  ): [S[], Exclude<CollectionValue<A>, S>[]];',
-    'function partition<T, S extends CollectionValue<A>, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: A,\n    predicate: (this: A, value: CollectionValue<A>, index: number, array: A) => value is S\n  ): [S[], CollectionValue<A>[]];',
+    'function partition<T, S extends CollectionValue<A>, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: NonCallableCollection<A>,\n    predicate: (this: A, value: CollectionValue<A>, index: number, array: A) => value is S\n  ): [S[], Exclude<CollectionValue<A>, S>[]];',
+    'function partition<T, S extends CollectionValue<A>, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: NonCallableCollection<A>,\n    predicate: (this: A, value: CollectionValue<A>, index: number, array: A) => value is S\n  ): [S[], CollectionValue<A>[]];',
     false,
     /does not satisfy the constraint 'true'/
   ],
@@ -439,8 +439,8 @@ const mutations = [
   [
     'pick claims absent positions are present',
     'index.d.ts',
-    'function pick<T>(array: ArrayLike<T>, indexes: readonly number[]): (T | undefined)[];',
-    'function pick<T>(array: ArrayLike<T>, indexes: readonly number[]): T[];',
+    'function pick<T, A extends ArrayLike<T> = ArrayLike<T>>(array: ArrayLike<T> & NonCallableCollection<A>, indexes: readonly number[]): (T | undefined)[];',
+    'function pick<T, A extends ArrayLike<T> = ArrayLike<T>>(array: ArrayLike<T> & NonCallableCollection<A>, indexes: readonly number[]): T[];',
     false,
     /does not satisfy the constraint 'true'|Unused '@ts-expect-error'/
   ],
@@ -463,8 +463,8 @@ const mutations = [
   [
     'getEach hides absent own properties',
     'index.d.ts',
-    'function getEach<T, const P extends PropertyPath, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: A,\n    propPath: P\n  ): (GetPathValue<CollectionValue<A>, P> | undefined)[];',
-    'function getEach<T, const P extends PropertyPath, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: A,\n    propPath: P\n  ): GetPathValue<CollectionValue<A>, P>[];',
+    'function getEach<T, const P extends PropertyPath, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: NonCallableCollection<A>,\n    propPath: P\n  ): (GetPathValue<CollectionValue<A>, P> | undefined)[];',
+    'function getEach<T, const P extends PropertyPath, A extends ArrayLike<T> = ArrayLike<T>>(\n    array: NonCallableCollection<A>,\n    propPath: P\n  ): GetPathValue<CollectionValue<A>, P>[];',
     false,
     /does not satisfy the constraint 'true'|Unused '@ts-expect-error'/
   ],
@@ -511,8 +511,8 @@ const mutations = [
   [
     'concat ignores nonspreadable array results',
     'index.d.ts',
-    'function concat<A extends ArrayLike<unknown>, const V extends readonly unknown[]>(array: A, ...values: V): (CollectionValue<A> | ConcatValue<V[number]>)[];',
-    'function concat<T>(array: ArrayLike<T>, ...values: (T | readonly T[])[]): T[];',
+    'function concat<A extends ArrayLike<unknown>, const V extends readonly unknown[]>(array: NonCallableCollection<A>, ...values: V): (CollectionValue<A> | ConcatValue<V[number]>)[];',
+    'function concat<A extends ArrayLike<unknown>, const V extends readonly unknown[]>(array: NonCallableCollection<A>, ...values: V): (CollectionValue<A> | DefaultConcatValue<V[number]>)[];',
     false,
     /does not satisfy the constraint 'true'|not assignable to parameter/
   ],

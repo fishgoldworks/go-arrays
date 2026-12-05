@@ -2,7 +2,7 @@
   "name": "go-arrays",
   "version": "1.0.0",
   "private": true,
-  "description": "JavaScript utilities for searching and copying arrays, grouping items and editing arrays in place.",
+  "description": "JavaScript utilities for searching, editing, grouping and sorting array items.",
   "license": "MIT",
   "author": {
     "name": "fishgoldworks",
@@ -10,19 +10,20 @@
   },
   "keywords": [
     "array",
-    "array-like",
     "array-search",
-    "array-copy",
+    "array-mutation",
     "group-by",
     "key-by",
+    "count-by",
     "multi-key-sort",
     "deduplication",
+    "array-copy",
     "array-chunk",
     "array-partition",
     "array-flatten",
-    "array-mutation",
-    "multiset",
-    "nested-properties"
+    "array-like",
+    "nested-properties",
+    "multiset"
   ],
   "homepage": "https://github.com/fishgoldworks/go-arrays",
   "repository": {

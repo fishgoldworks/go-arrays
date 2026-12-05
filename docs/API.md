@@ -322,11 +322,11 @@ Returns the first value matching a literal target or predicate.
 
 **Parameters**
 
-| Parameter    | Type           | Default | Description                                                                                                                        |
-| ------------ | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Target<T>`    | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`       | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                      | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Target<T>`](#public-helper-types) | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T | undefined` — The matched value, or `undefined` when there is no match.
 
@@ -360,11 +360,11 @@ Returns the last value matching a literal target or predicate.
 
 **Parameters**
 
-| Parameter    | Type           | Default            | Description                                                                                                                        |
-| ------------ | -------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —                  | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Target<T>`    | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`       | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default            | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                      | —                  | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Target<T>`](#public-helper-types) | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T | undefined` — The matched value, or `undefined` when there is no match.
 
@@ -396,11 +396,11 @@ Returns the index of the first value matching a literal target or predicate.
 
 **Parameters**
 
-| Parameter    | Type           | Default | Description                                                                                                                        |
-| ------------ | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Target<T>`    | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`       | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                      | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Target<T>`](#public-helper-types) | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `number` — The matching source index, or `-1` when there is no match.
 
@@ -432,11 +432,11 @@ Returns the index of the last value matching a literal target or predicate.
 
 **Parameters**
 
-| Parameter    | Type           | Default            | Description                                                                                                                        |
-| ------------ | -------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —                  | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Target<T>`    | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`       | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default            | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                      | —                  | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Target<T>`](#public-helper-types) | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `number` — The matching source index, or `-1` when there is no match.
 
@@ -468,11 +468,11 @@ Returns all values matching any supplied target.
 
 **Parameters**
 
-| Parameter    | Type           | Default | Description                                                                                                                        |
-| ------------ | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Targets<T>`   | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
-| `fromIndex?` | `number`       | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                 | Default | Description                                                                                                                        |
+| ------------ | ------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                       | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Targets<T>`](#public-helper-types) | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
+| `fromIndex?` | `number`                             | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T[]` — A new dense array of matched values in source order, or `[]` when nothing matches.
 
@@ -504,11 +504,11 @@ Returns the indexes of all values matching any supplied target.
 
 **Parameters**
 
-| Parameter    | Type           | Default | Description                                                                                                                        |
-| ------------ | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Targets<T>`   | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
-| `fromIndex?` | `number`       | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                 | Default | Description                                                                                                                        |
+| ------------ | ------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                       | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Targets<T>`](#public-helper-types) | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
+| `fromIndex?` | `number`                             | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `number[]` — A new dense array of matching source indexes in source order, or `[]` when nothing matches.
 
@@ -540,11 +540,11 @@ Counts values matching a literal target or predicate.
 
 **Parameters**
 
-| Parameter    | Type           | Default | Description                                                                                                                        |
-| ------------ | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Target<T>`    | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`       | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                      | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Target<T>`](#public-helper-types) | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `number` — The number of matching positions; `0` when there are no matches.
 
@@ -576,13 +576,13 @@ Returns the value and index of the first literal or predicate match.
 
 **Parameters**
 
-| Parameter    | Type           | Default | Description                                                                                                                        |
-| ------------ | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Target<T>`    | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`       | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                      | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Target<T>`](#public-helper-types) | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
-**Returns:** `Match<T> | undefined` — A `{ value, index }` record for the match, or `undefined` when there is no match.
+**Returns:** [`Match<T> | undefined`](#public-helper-types) — A `{ value, index }` record for the match, or `undefined` when there is no match.
 
 **Errors**
 
@@ -615,13 +615,13 @@ Returns the value and index of the last literal or predicate match.
 
 **Parameters**
 
-| Parameter    | Type           | Default            | Description                                                                                                                        |
-| ------------ | -------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —                  | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Target<T>`    | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`       | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default            | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                      | —                  | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Target<T>`](#public-helper-types) | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
-**Returns:** `Match<T> | undefined` — A `{ value, index }` record for the match, or `undefined` when there is no match.
+**Returns:** [`Match<T> | undefined`](#public-helper-types) — A `{ value, index }` record for the match, or `undefined` when there is no match.
 
 **Errors**
 
@@ -651,13 +651,13 @@ Returns value-and-index records for all values matching any supplied target.
 
 **Parameters**
 
-| Parameter    | Type           | Default | Description                                                                                                                        |
-| ------------ | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `ArrayLike<T>` | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
-| `target`     | `Targets<T>`   | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
-| `fromIndex?` | `number`       | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                 | Default | Description                                                                                                                        |
+| ------------ | ------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `ArrayLike<T>`                       | —       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                             |
+| `target`     | [`Targets<T>`](#public-helper-types) | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
+| `fromIndex?` | `number`                             | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
-**Returns:** `Match<T>[]` — A new dense array of `{ value, index }` records in source order, or `[]` when nothing matches.
+**Returns:** [`Match<T>[]`](#public-helper-types) — A new dense array of `{ value, index }` records in source order, or `[]` when nothing matches.
 
 **Errors**
 
@@ -763,7 +763,7 @@ Creates a wrapper that treats a value as literal data in overloaded matching or 
 | --------- | ---- | ------------------------------------------------------ |
 | `value`   | `T`  | The payload to treat as data in overloaded parameters. |
 
-**Returns:** `Literal<T>` — A new frozen wrapper whose readonly `value` is the original payload.
+**Returns:** [`Literal<T>`](#public-helper-types) — A new frozen wrapper whose readonly [`value`](#public-helper-types) is the original payload.
 
 **Examples**
 
@@ -826,10 +826,10 @@ Creates two arrays of present values: predicate matches and nonmatches.
 
 **Parameters**
 
-| Parameter   | Type           | Description                                                                                                                       |
-| ----------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `array`     | `ArrayLike<T>` | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                            |
-| `predicate` | `Predicate<T>` | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Truthy results select a match. |
+| Parameter   | Type                                   | Description                                                                                                                       |
+| ----------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `array`     | `ArrayLike<T>`                         | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                            |
+| `predicate` | [`Predicate<T>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Truthy results select a match. |
 
 **Returns:** `[T[], T[]]` — Two new dense arrays, `[matched, unmatched]`, preserving source order and item references.
 
@@ -862,10 +862,10 @@ Returns the first present value for each selected key.
 
 **Parameters**
 
-| Parameter     | Type             | Description                                                                                                                           |
-| ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `ArrayLike<T>`   | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
-| `keySelector` | `Callback<T, K>` | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
+| Parameter     | Type                                     | Description                                                                                                                           |
+| ------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `ArrayLike<T>`                           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
+| `keySelector` | [`Callback<T, K>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
 
 **Returns:** `T[]` — A new dense array of first representatives in source order, retaining original item references.
 
@@ -902,10 +902,10 @@ Counts present values by a selected key.
 
 **Parameters**
 
-| Parameter     | Type             | Description                                                                                                                           |
-| ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `ArrayLike<T>`   | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
-| `keySelector` | `Callback<T, K>` | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
+| Parameter     | Type                                     | Description                                                                                                                           |
+| ------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `ArrayLike<T>`                           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
+| `keySelector` | [`Callback<T, K>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
 
 **Returns:** `Map<K, number>` — A new map from each key to its occurrence count, in first-key encounter order.
 
@@ -936,11 +936,11 @@ Indexes present values by a selected key and a duplicate-key policy.
 
 **Parameters**
 
-| Parameter     | Type             | Default                   | Description                                                                                                                           |
-| ------------- | ---------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `ArrayLike<T>`   | —                         | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
-| `keySelector` | `Callback<T, K>` | —                         | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
-| `options?`    | `KeyByOptions`   | `{ duplicates: 'error' }` | Duplicate policy: `{ duplicates: 'error' \| 'first' \| 'last' }`. Must be a non-null, non-array object.                               |
+| Parameter     | Type                                     | Default                   | Description                                                                                                                           |
+| ------------- | ---------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `ArrayLike<T>`                           | —                         | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
+| `keySelector` | [`Callback<T, K>`](#public-helper-types) | —                         | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
+| `options?`    | [`KeyByOptions`](#public-helper-types)   | `{ duplicates: 'error' }` | Duplicate policy: `{ duplicates: 'error' \| 'first' \| 'last' }`. Must be a non-null, non-array object.                               |
 
 **Returns:** `Map<K, T>` — A new map containing the selected original item for each key, in first-key encounter order.
 
@@ -979,10 +979,10 @@ Groups all present values by a selected key.
 
 **Parameters**
 
-| Parameter     | Type             | Description                                                                                                                           |
-| ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `ArrayLike<T>`   | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
-| `keySelector` | `Callback<T, K>` | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
+| Parameter     | Type                                     | Description                                                                                                                           |
+| ------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `ArrayLike<T>`                           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
+| `keySelector` | [`Callback<T, K>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
 
 **Returns:** `Map<K, T[]>` — A new map of fresh group arrays, preserving first-key encounter order and source order within each group.
 
@@ -1013,11 +1013,11 @@ Returns present values whose selected keys are included in a supplied key collec
 
 **Parameters**
 
-| Parameter     | Type                          | Description                                                                                                                           |
-| ------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `ArrayLike<T>`                | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
-| `keys`        | `ArrayLike<K> \| Iterable<K>` | Keys to snapshot before source selectors run. Iterables must be finite; non-function array-like inputs take precedence.               |
-| `keySelector` | `Callback<T, K>`              | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
+| Parameter     | Type                                     | Description                                                                                                                           |
+| ------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `ArrayLike<T>`                           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
+| `keys`        | `ArrayLike<K> \| Iterable<K>`            | Keys to snapshot before source selectors run. Iterables must be finite; non-function array-like inputs take precedence.               |
+| `keySelector` | [`Callback<T, K>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
 
 **Returns:** `T[]` — A new dense array of retained values in source order, including every retained duplicate and original reference.
 
@@ -1049,11 +1049,11 @@ Returns present values whose selected keys are absent from a supplied key collec
 
 **Parameters**
 
-| Parameter     | Type                          | Description                                                                                                                           |
-| ------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `ArrayLike<T>`                | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
-| `keys`        | `ArrayLike<K> \| Iterable<K>` | Keys to snapshot before source selectors run. Iterables must be finite; non-function array-like inputs take precedence.               |
-| `keySelector` | `Callback<T, K>`              | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
+| Parameter     | Type                                     | Description                                                                                                                           |
+| ------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `ArrayLike<T>`                           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                |
+| `keys`        | `ArrayLike<K> \| Iterable<K>`            | Keys to snapshot before source selectors run. Iterables must be finite; non-function array-like inputs take precedence.               |
+| `keySelector` | [`Callback<T, K>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Computes one key per present item. |
 
 **Returns:** `T[]` — A new dense array of retained values in source order, including every retained duplicate and original reference.
 
@@ -1085,10 +1085,10 @@ Creates a stably ordered array using selector and comparison rules.
 
 **Parameters**
 
-| Parameter | Type                         | Description                                                                                                                                           |
-| --------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`   | `ArrayLike<T>`               | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                                |
-| `rules`   | `readonly OrderRule<T, K>[]` | An actual array of rules with `select`, optional `order` (`asc`/`desc`), `nulls` (`first`/`last`), and `compare`. Rule defaults are `asc` and `last`. |
+| Parameter | Type                                                 | Description                                                                                                                                           |
+| --------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`   | `ArrayLike<T>`                                       | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                                |
+| `rules`   | [`readonly OrderRule<T, K>[]`](#public-helper-types) | An actual array of rules with `select`, optional `order` (`asc`/`desc`), `nulls` (`first`/`last`), and `compare`. Rule defaults are `asc` and `last`. |
 
 **Returns:** `T[]` — A new dense array of the original values in rule order; ties preserve source order.
 
@@ -1124,10 +1124,10 @@ Creates an array by transforming each present value.
 
 **Parameters**
 
-| Parameter | Type             | Description                                                                                                                             |
-| --------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`   | `ArrayLike<T>`   | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                  |
-| `fn`      | `Callback<T, R>` | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Its result becomes the mapped value. |
+| Parameter | Type                                     | Description                                                                                                                             |
+| --------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`   | `ArrayLike<T>`                           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                                  |
+| `fn`      | [`Callback<T, R>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Its result becomes the mapped value. |
 
 **Returns:** `R[]` — A new array of callback results, preserving absent positions.
 
@@ -1160,10 +1160,10 @@ Returns present values for which a predicate produces a truthy result.
 
 **Parameters**
 
-| Parameter | Type           | Description                                                                                                                       |
-| --------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `array`   | `ArrayLike<T>` | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                            |
-| `fn`      | `Predicate<T>` | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Truthy results select a match. |
+| Parameter | Type                                   | Description                                                                                                                       |
+| --------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `array`   | `ArrayLike<T>`                         | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                            |
+| `fn`      | [`Predicate<T>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Truthy results select a match. |
 
 **Returns:** `T[]` — A new dense array of retained values in source order, with original item references.
 
@@ -1199,10 +1199,10 @@ Visits each present value with a callback and returns the original collection.
 
 **Parameters**
 
-| Parameter | Type             | Description                                                                                                               |
-| --------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `array`   | `ArrayLike<T>`   | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                    |
-| `fn`      | `Callback<T, R>` | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Its result is ignored. |
+| Parameter | Type                                     | Description                                                                                                               |
+| --------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `array`   | `ArrayLike<T>`                           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                    |
+| `fn`      | [`Callback<T, R>`](#public-helper-types) | A synchronous function called with `(value, index, array)` and `this` bound to the original input. Its result is ignored. |
 
 **Returns:** `ArrayLike<T>` — The exact original collection; callback results are ignored.
 
@@ -1572,11 +1572,11 @@ Removes the first literal or predicate match from an array.
 
 **Parameters**
 
-| Parameter    | Type        | Default | Description                                                                                                                        |
-| ------------ | ----------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `T[]`       | —       | The actual array to update in place.                                                                                               |
-| `target`     | `Target<T>` | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`    | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `T[]`                               | —       | The actual array to update in place.                                                                                               |
+| `target`     | [`Target<T>`](#public-helper-types) | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T[]` — The same input array, updated in place.
 
@@ -1612,11 +1612,11 @@ Removes the last literal or predicate match from an array.
 
 **Parameters**
 
-| Parameter    | Type        | Default            | Description                                                                                                                        |
-| ------------ | ----------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `T[]`       | —                  | The actual array to update in place.                                                                                               |
-| `target`     | `Target<T>` | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `fromIndex?` | `number`    | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                | Default            | Description                                                                                                                        |
+| ------------ | ----------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `T[]`                               | —                  | The actual array to update in place.                                                                                               |
+| `target`     | [`Target<T>`](#public-helper-types) | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `fromIndex?` | `number`                            | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T[]` — The same input array, updated in place.
 
@@ -1655,11 +1655,11 @@ Removes all literal or predicate matches from an array.
 
 **Parameters**
 
-| Parameter    | Type         | Default | Description                                                                                                                        |
-| ------------ | ------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `T[]`        | —       | The actual array to update in place.                                                                                               |
-| `target`     | `Targets<T>` | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
-| `fromIndex?` | `number`     | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                 | Default | Description                                                                                                                        |
+| ------------ | ------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `T[]`                                | —       | The actual array to update in place.                                                                                               |
+| `target`     | [`Targets<T>`](#public-helper-types) | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
+| `fromIndex?` | `number`                             | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T[]` — The same input array, updated in place.
 
@@ -1783,11 +1783,11 @@ Retains only matching positions at or after a starting index.
 
 **Parameters**
 
-| Parameter    | Type         | Default | Description                                                                                                                        |
-| ------------ | ------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`      | `T[]`        | —       | The actual array to update in place.                                                                                               |
-| `target`     | `Targets<T>` | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
-| `fromIndex?` | `number`     | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter    | Type                                 | Default | Description                                                                                                                        |
+| ------------ | ------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`      | `T[]`                                | —       | The actual array to update in place.                                                                                               |
+| `target`     | [`Targets<T>`](#public-helper-types) | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
+| `fromIndex?` | `number`                             | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T[]` — The same input array, updated in place.
 
@@ -1863,12 +1863,12 @@ Replaces the first match in an array with a value or callback result.
 
 **Parameters**
 
-| Parameter     | Type                                | Default | Description                                                                                                                        |
-| ------------- | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `T[]`                               | —       | The actual array to update in place.                                                                                               |
-| `target`      | `Target<T>`                         | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `replacement` | `T \| Literal<T> \| Callback<T, T>` | —       | The replacement value or synchronous callback; wrap a function with [`literal`](#literalvalue) to store it as data.                |
-| `fromIndex?`  | `number`                            | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter     | Type                                                        | Default | Description                                                                                                                        |
+| ------------- | ----------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `T[]`                                                       | —       | The actual array to update in place.                                                                                               |
+| `target`      | [`Target<T>`](#public-helper-types)                         | —       | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `replacement` | [`T \| Literal<T> \| Callback<T, T>`](#public-helper-types) | —       | The replacement value or synchronous callback; wrap a function with [`literal`](#literalvalue) to store it as data.                |
+| `fromIndex?`  | `number`                                                    | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T[]` — The same input array, updated in place.
 
@@ -1904,12 +1904,12 @@ Replaces the last match in an array with a value or callback result.
 
 **Parameters**
 
-| Parameter     | Type                                | Default            | Description                                                                                                                        |
-| ------------- | ----------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `T[]`                               | —                  | The actual array to update in place.                                                                                               |
-| `target`      | `Target<T>`                         | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
-| `replacement` | `T \| Literal<T> \| Callback<T, T>` | —                  | The replacement value or synchronous callback; wrap a function with [`literal`](#literalvalue) to store it as data.                |
-| `fromIndex?`  | `number`                            | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter     | Type                                                        | Default            | Description                                                                                                                        |
+| ------------- | ----------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `T[]`                                                       | —                  | The actual array to update in place.                                                                                               |
+| `target`      | [`Target<T>`](#public-helper-types)                         | —                  | One literal or synchronous predicate. An array is literal; use [`literal`](#literalvalue), as in `literal(fn)`, for function data. |
+| `replacement` | [`T \| Literal<T> \| Callback<T, T>`](#public-helper-types) | —                  | The replacement value or synchronous callback; wrap a function with [`literal`](#literalvalue) to store it as data.                |
+| `fromIndex?`  | `number`                                                    | `array.length - 1` | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T[]` — The same input array, updated in place.
 
@@ -1945,12 +1945,12 @@ Replaces all matches in an array with a value or callback result.
 
 **Parameters**
 
-| Parameter     | Type                                | Default | Description                                                                                                                        |
-| ------------- | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `array`       | `T[]`                               | —       | The actual array to update in place.                                                                                               |
-| `target`      | `Targets<T>`                        | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
-| `replacement` | `T \| Literal<T> \| Callback<T, T>` | —       | The replacement value or synchronous callback; wrap a function with [`literal`](#literalvalue) to store it as data.                |
-| `fromIndex?`  | `number`                            | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
+| Parameter     | Type                                                        | Default | Description                                                                                                                        |
+| ------------- | ----------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `array`       | `T[]`                                                       | —       | The actual array to update in place.                                                                                               |
+| `target`      | [`Targets<T>`](#public-helper-types)                        | —       | A literal, synchronous predicate or ordered array of alternatives. Use [`literal(value)`](#literalvalue) to force one data target. |
+| `replacement` | [`T \| Literal<T> \| Callback<T, T>`](#public-helper-types) | —       | The replacement value or synchronous callback; wrap a function with [`literal`](#literalvalue) to store it as data.                |
+| `fromIndex?`  | `number`                                                    | `0`     | The finite safe-integer starting position; negative indexes are relative to length.                                                |
 
 **Returns:** `T[]` — The same input array, updated in place.
 
@@ -2129,10 +2129,10 @@ Returns the first occurrence of each value, using structural equality or a custo
 
 **Parameters**
 
-| Parameter | Type           | Default                                    | Description                                                                                                                          |
-| --------- | -------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `array`   | `ArrayLike<T>` | —                                          | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                               |
-| `equals?` | `Equality<T>`  | `undefined (scoped structural comparison)` | A synchronous comparison of `(retainedRepresentative, candidate)`. Truthy results skip the candidate; TypeScript requires `boolean`. |
+| Parameter | Type                                  | Default                                    | Description                                                                                                                          |
+| --------- | ------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `array`   | `ArrayLike<T>`                        | —                                          | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                                               |
+| `equals?` | [`Equality<T>`](#public-helper-types) | `undefined (scoped structural comparison)` | A synchronous comparison of `(retainedRepresentative, candidate)`. Truthy results skip the candidate; TypeScript requires `boolean`. |
 
 **Returns:** `T[]` — A new dense array of first representatives, retaining original item references.
 
@@ -2159,7 +2159,7 @@ Arrays and nonarrays remain distinct even when they share a prototype. Array pro
 
 The source length is captured once and each source position is read when visited. Holes are read as `undefined`; returned representatives retain their original references. Result entries, retained candidate lists and graph traversal storage create own data properties, bypassing inherited numeric setters and readonly slots. Mutation by user getters or comparators is not rolled back; supported objects are not promised a frozen snapshot, and repeated comparisons can observe their getters again.
 
-A custom comparator receives exactly `(retainedRepresentative, candidate)` with an `undefined` receiver, except that bound functions retain their receiver. It is invoked synchronously; truthy results retain the earlier representative, and thenables are not awaited or inspected. TypeScript's [`Equality<T>`](#uniquearray-equals) rejects callbacks requiring an object/array/null receiver and nonboolean/async results, while permitting directly calling a saved [`Equality<T>`](#uniquearray-equals) comparator. Bind receiver-dependent functions or close over their state. The implicit-hole limitation remains: use an element type including `undefined` for sparse or deletion-prone sources. Pairwise structural/custom comparison can still require quadratic work; no linear-time or retained-memory guarantee is implied.
+A custom comparator receives exactly `(retainedRepresentative, candidate)` with an `undefined` receiver, except that bound functions retain their receiver. It is invoked synchronously; truthy results retain the earlier representative, and thenables are not awaited or inspected. TypeScript's [`Equality<T>`](#public-helper-types) rejects callbacks requiring an object/array/null receiver and nonboolean/async results, while permitting directly calling a saved [`Equality<T>`](#public-helper-types) comparator. Bind receiver-dependent functions or close over their state. The implicit-hole limitation remains: use an element type including `undefined` for sparse or deletion-prone sources. Pairwise structural/custom comparison can still require quadratic work; no linear-time or retained-memory guarantee is implied.
 
 ## Range iterator
 
@@ -2176,7 +2176,7 @@ Creates an iterable iterator over a positional range.
 | `toIndex?`   | `number`       | `array.length`             | The absolute end (exclusive) bound; `-1` is permitted for reverse termination.         |
 | `step?`      | `number`       | `1 forwards; -1 backwards` | A nonzero finite safe integer that points towards the end bound.                       |
 
-**Returns:** `RangeIterator<T>` — A new iterator with `next()`, `hasNext()` and `Symbol.iterator`; completion returns `{ value: undefined, done: true }`.
+**Returns:** [`RangeIterator<T>`](#public-helper-types) — A new iterator with [`next()`](#indexes-ranges-and-iteration), [`hasNext()`](#indexes-ranges-and-iteration) and [`Symbol.iterator`](#indexes-ranges-and-iteration); completion returns `{ value: undefined, done: true }`.
 
 **Errors**
 
@@ -2204,7 +2204,7 @@ cursor.hasNext();                      // => false
 
 Bounds are absolute, not end-relative. `-1` is an exclusive reverse-end sentinel. The inferred step points towards the endpoint; an explicit step must be nonzero and point in that direction. Length is captured at creation, values are read live, holes yield `undefined`, and completion is permanent.
 
-`Symbol.iterator` returns this same iterator, retaining `hasNext` and the checked completion-result type. `hasNext` does not read source values. A thrown indexed read leaves that position available to retry. This positional iterator owns no external resource; an early for-of exit leaves its remaining positions resumable.
+[`Symbol.iterator`](#indexes-ranges-and-iteration) returns this same iterator, retaining [`hasNext`](#indexes-ranges-and-iteration) and the checked completion-result type. [`hasNext`](#indexes-ranges-and-iteration) does not read source values. A thrown indexed read leaves that position available to retry. This positional iterator owns no external resource; an early for-of exit leaves its remaining positions resumable.
 
 ## Property access
 
@@ -2214,11 +2214,11 @@ Returns the value at an own-property path in each input position.
 
 **Parameters**
 
-| Parameter       | Type           | Default     | Description                                                                                                |
-| --------------- | -------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| `array`         | `ArrayLike<T>` | —           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                     |
-| `propPath`      | `PropertyPath` | —           | An own-property path: dot/bracket string, direct key or nonempty dense array of string/number/symbol keys. |
-| `defaultValue?` | `D`            | `undefined` | The value to use for missing or `undefined` path values; `null` is preserved.                              |
+| Parameter       | Type                                   | Default     | Description                                                                                                |
+| --------------- | -------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| `array`         | `ArrayLike<T>`                         | —           | The non-function array-like input, with an integer length from `0` through `2^32 - 1`.                     |
+| `propPath`      | [`PropertyPath`](#property-path-types) | —           | An own-property path: dot/bracket string, direct key or nonempty dense array of string/number/symbol keys. |
+| `defaultValue?` | `D`                                    | `undefined` | The value to use for missing or `undefined` path values; `null` is preserved.                              |
 
 **Returns:** `Array` — A new dense array of path values; missing or `undefined` values use `defaultValue`, or `undefined` when no default is supplied.
 
@@ -2255,11 +2255,11 @@ Required named parent types are assumed to describe own properties. If a parent 
 
 **Parameters**
 
-| Parameter  | Type           | Description                                                                                                                                        |
-| ---------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `array`    | `T[]`          | The actual array to update in place.                                                                                                               |
-| `propPath` | `PropertyPath` | An own-property path: dot/bracket string, direct key or nonempty dense array of string/number/symbol keys.                                         |
-| `value`    | `unknown`      | The value allowed by the selected path; known TypeScript paths constrain its type. The same value or reference is assigned to every selected path. |
+| Parameter  | Type                                   | Description                                                                                                                                        |
+| ---------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `array`    | `T[]`                                  | The actual array to update in place.                                                                                                               |
+| `propPath` | [`PropertyPath`](#property-path-types) | An own-property path: dot/bracket string, direct key or nonempty dense array of string/number/symbol keys.                                         |
+| `value`    | `unknown`                              | The value allowed by the selected path; known TypeScript paths constrain its type. The same value or reference is assigned to every selected path. |
 
 **Returns:** `T[]` — The same input array, updated in place.
 
@@ -2296,7 +2296,7 @@ All mutating functions require actual arrays and return the **same input array**
 
 [`remove`](#removearray-target-fromindex), [`removeLast`](#removelastarray-target-fromindex) and [`removeRange`](#removerangearray-fromindex-toindex) do not expose removed-element arrays. Ordinary local arrays retain the optimised native path; array subclasses or arrays with an own `constructor` avoid discarded-result species allocation, so subclass `Symbol.species` hooks are not consulted.
 
-Ordinary nonmatches return `false`, `-1`, `undefined`, `0`, or an empty array, according to the function. Invalid configuration throws: wrong argument kinds produce `TypeError`, invalid numeric bounds/steps/depth produce `RangeError`, and malformed string paths produce `SyntaxError`. [`keyBy`](#keybyarray-keyselector-options) throws an `Error` on duplicate keys unless a collision policy is supplied. Its readonly metadata is `code: "GO_ARRAYS_DUPLICATE_KEY"`, `key`, `index` (the duplicate source index), and `firstIndex`; keys are never stringified for the error. [`DuplicateKeyError<K>`](#keybyarray-keyselector-options) is the corresponding exported type. User comparator results in [`orderBy`](#orderbyarray-rules) must be finite numbers. Comparators receive an undefined receiver (bound functions retain their bound receiver); receiver-dependent comparators must be bound or use a closure. Selectors ignore their own `call` property, and private ordering caches create own data entries. A cyclic array cannot be flattened to infinite depth and produces `RangeError`. User callback/accessor/proxy errors and errors writing frozen or otherwise restricted objects propagate. Mutations are **not transactions**; previous writes are not rolled back after a later error.
+Ordinary nonmatches return `false`, `-1`, `undefined`, `0`, or an empty array, according to the function. Invalid configuration throws: wrong argument kinds produce `TypeError`, invalid numeric bounds/steps/depth produce `RangeError`, and malformed string paths produce `SyntaxError`. [`keyBy`](#keybyarray-keyselector-options) throws an `Error` on duplicate keys unless a collision policy is supplied. Its readonly metadata is `code: "GO_ARRAYS_DUPLICATE_KEY"`, `key`, `index` (the duplicate source index), and `firstIndex`; keys are never stringified for the error. [`DuplicateKeyError<K>`](#public-helper-types) is the corresponding exported type. User comparator results in [`orderBy`](#orderbyarray-rules) must be finite numbers. Comparators receive an undefined receiver (bound functions retain their bound receiver); receiver-dependent comparators must be bound or use a closure. Selectors ignore their own `call` property, and private ordering caches create own data entries. A cyclic array cannot be flattened to infinite depth and produces `RangeError`. User callback/accessor/proxy errors and errors writing frozen or otherwise restricted objects propagate. Mutations are **not transactions**; previous writes are not rolled back after a later error.
 
 ### Matching rules
 
@@ -2316,7 +2316,7 @@ A.findAll([item, 1], [item]);            // => [item]
 A.findAll([1, 2, 3], [1, n => n > 2]);   // => [1, 3]
 ```
 
-[`literal`](#literalvalue) returns a frozen wrapper with a readonly `value` property. It unwraps exactly one layer and still uses strict `===` matching, including skipping holes and not matching `NaN`. Compatible copies using literal protocol v1 recognise it across physical installs and both module formats **within the same global/realm**. Recognition uses a shared WeakMap under a versioned `Symbol.for` key; the wrapper carries a non-enumerable readonly type marker. Ordinary or revoked proxy targets are not inspected for marker properties. A marker-shaped object is not a recognised wrapper. This cooperation protocol is not a security boundary, serialization format, cross-realm transport or wrapper to reconstruct by spreading/cloning. No application setup is needed; an incompatible pre-existing registry fails explicitly. The wrapped value is not cloned or frozen. A spread copy can still satisfy TypeScript's structural `Literal<T>` type, but an overloaded replacement treats the copy as ordinary data. For example, `replaceAll(numbers, 1, { ...literal(2) })` stores the copied object rather than `2`, even when `numbers` is typed as `number[]`. Keep the original wrapper or call `literal(copied.value)` to create a recognised one. Always-literal parameters ([`contains`](#containsarray-value-fromindex), [`indexOf`](#indexofarray-value-fromindex), [`append`](#appendarray-values), [`setEach`](#seteacharray-proppath-value), etc.) store/compare the wrapper itself; they do not unwrap it.
+[`literal`](#literalvalue) returns a frozen wrapper with a readonly [`value`](#literalvalue) property. It unwraps exactly one layer and still uses strict `===` matching, including skipping holes and not matching `NaN`. Compatible copies using literal protocol v1 recognise it across physical installs and both module formats **within the same global/realm**. Recognition uses a shared WeakMap under a versioned `Symbol.for` key; the wrapper carries a non-enumerable readonly type marker. Ordinary or revoked proxy targets are not inspected for marker properties. A marker-shaped object is not a recognised wrapper. This cooperation protocol is not a security boundary, serialization format, cross-realm transport or wrapper to reconstruct by spreading/cloning. No application setup is needed; an incompatible pre-existing registry fails explicitly. The wrapped value is not cloned or frozen. A spread copy can still satisfy TypeScript's structural [`Literal<T>`](#public-helper-types) type, but an overloaded replacement treats the copy as ordinary data. For example, `replaceAll(numbers, 1, { ...literal(2) })` stores the copied object rather than `2`, even when `numbers` is typed as `number[]`. Keep the original wrapper or call `literal(copied.value)` to create a recognised one. Always-literal parameters ([`contains`](#containsarray-value-fromindex), [`indexOf`](#indexofarray-value-fromindex), [`append`](#appendarray-values), [`setEach`](#seteacharray-proppath-value), etc.) store/compare the wrapper itself; they do not unwrap it.
 
 <!-- prettier-ignore -->
 ```javascript
@@ -2341,11 +2341,11 @@ Index/range arguments must be finite safe integers. Numeric strings, fractional 
 
 Search starts and copy/fill/insertion/range bounds resolve negative values relative to length. Forward starts are clamped to `[0, length]`; backwards starts above the end clamp to the last element and excessively negative starts produce no match. Ranges are start-inclusive/end-exclusive. A reversed range is empty: removal does nothing and retention empties the array. Missing range bounds default to the full input.
 
-[`removeAt`](#removeatarray-positions) resolves all negative positions against the original length, validates all positions before writing, ignores out-of-range positions and removes duplicates only once. [`pick`](#pickarray-indexes) uses the same end-relative indexing but preserves duplicate requests and yields `undefined` for out-of-range positions. Neither function writes to a separate index array. When `removeAt` receives the destination itself as that array, it compacts the shared array after reading its requests. Array-form [`removeAt`](#removeatarray-positions) and [`pick`](#pickarray-indexes) capture and validate request count once; getter-appended requests are not processed, while changes to existing requests remain visible. A deleted request within the captured range fails integer validation. Getter side effects are not rolled back. For [`indexOfSub`](#indexofsubarray-subarray-fromindex) and [`lastIndexOfSub`](#lastindexofsubarray-subarray-fromindex), empty subarrays match a normalised boundary. By default, `indexOfSub(array, [])` returns `0` and `lastIndexOfSub(array, [])` returns `array.length`.
+[`removeAt`](#removeatarray-positions) resolves all negative positions against the original length, validates all positions before writing, ignores out-of-range positions and removes duplicates only once. [`pick`](#pickarray-indexes) uses the same end-relative indexing but preserves duplicate requests and yields `undefined` for out-of-range positions. Neither function writes to a separate index array. When [`removeAt`](#removeatarray-positions) receives the destination itself as that array, it compacts the shared array after reading its requests. Array-form [`removeAt`](#removeatarray-positions) and [`pick`](#pickarray-indexes) capture and validate request count once; getter-appended requests are not processed, while changes to existing requests remain visible. A deleted request within the captured range fails integer validation. Getter side effects are not rolled back. For [`indexOfSub`](#indexofsubarray-subarray-fromindex) and [`lastIndexOfSub`](#lastindexofsubarray-subarray-fromindex), empty subarrays match a normalised boundary. By default, `indexOfSub(array, [])` returns `0` and `lastIndexOfSub(array, [])` returns `array.length`.
 
 [`move`](#movearray-fromindex-toindex) requires two valid positions (even on empty arrays), resolves negative positions against the original length, and validates both before writing. Its destination is the element’s **final index**; out-of-range positions throw rather than clamp. A same-position move is a no-op.
 
-[`iterator`](#iteratorarray-fromindex-toindex-step) deliberately uses **absolute** bounds, not end-relative negative indexes: `-1` is its exclusive reverse-end sentinel. It infers a forward or backward step from the bounds; an explicit step must be nonzero and point towards the endpoint. Bounds are checked against the initial length. `next()` returns `{ value, done }`, completion is sticky, and `hasNext()` and `Symbol.iterator` are supported.
+[`iterator`](#iteratorarray-fromindex-toindex-step) deliberately uses **absolute** bounds, not end-relative negative indexes: `-1` is its exclusive reverse-end sentinel. It infers a forward or backward step from the bounds; an explicit step must be nonzero and point towards the endpoint. Bounds are checked against the initial length. [`next()`](#iteratorarray-fromindex-toindex-step) returns `{ value, done }`, completion is sticky, and [`hasNext()`](#iteratorarray-fromindex-toindex-step) and [`Symbol.iterator`](#iteratorarray-fromindex-toindex-step) are supported.
 
 Iteration/search callbacks snapshot the starting length. Appended positions are not visited, but changes to existing values can affect later visits. Structurally changing an array from a predicate or replacement callback is discouraged. Replacement functions will not recreate positions a callback removed. Mutation targets must expose an integer numeric length from 0 through 2^32 - 1, including when the target is a Proxy. Bulk-append sources and ordering-rule arrays follow that same length contract. Captured lengths used by insertion, compaction, removal and replacement after getters/callbacks are revalidated before the corresponding library writes. These checks do not make callbacks transactional, prevent user code from hanging, or replace native delegated operations' own property-read semantics.
 
@@ -2498,28 +2498,28 @@ See [Public helper types](#public-helper-types), [Narrowing and callbacks](#narr
 
 These declaration-only types are exported in both module systems. They are not runtime values. The generic parameter `A` denotes the original collection type. Import them as types, for example with `import type { OrderRule } from 'go-arrays'`.
 
-| Type                       | Purpose                                                                                                                                                                                |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Callback<T, R, A>`        | A synchronous callback receiving a value, its index and the original collection as both argument and receiver.                                                                         |
-| `Predicate<T, A>`          | A collection callback whose result is tested for truthiness.                                                                                                                           |
-| `Target<T, A>`             | One literal value, literal wrapper or predicate for a single-target operation.                                                                                                         |
-| `Targets<T, A>`            | One target or an ordered array of alternatives for an all-match operation.                                                                                                             |
-| `Equality<T>`              | A pairwise comparison returning `boolean`, with no required receiver.                                                                                                                  |
-| `PropertyPath`             | A string path, direct number or symbol key, or readonly key array. Runtime checks validate the path syntax and contents.                                                               |
-| `Literal<T>`               | The readonly wrapper returned by `literal`, exposing its original payload as `value`. Keep the original wrapper. A spread copy can satisfy this type while losing runtime recognition. |
-| `KeyByOptions`             | The duplicate-key policy used by `keyBy`: `error`, `first` or `last`.                                                                                                                  |
-| `DuplicateKeyError<K>`     | The error shape produced by `keyBy` under its error policy, including `code`, `key`, `index` and `firstIndex`.                                                                         |
-| `CollectionValue<A>`       | The element type represented by an array-like collection, or `never` for an unsupported type.                                                                                          |
-| `CollectionCallback<A, R>` | A callback whose element, collection argument and receiver types come from its collection type.                                                                                        |
-| `OrderKey`                 | The primitive key types supported by default ordering, plus `null` and `undefined`.                                                                                                    |
-| `KeyComparator<K>`         | A numeric comparison of nonmissing selected keys, with no required receiver. Runtime checks require a finite result.                                                                   |
-| `OrderRule<T, K, A>`       | A rule with `select`, `order`, `nulls` and `compare`. Custom key types require a comparator; built-in key types can use default ordering.                                              |
-| `Match<T>`                 | A matched `value` and its original numeric `index`.                                                                                                                                    |
-| `RangeIterator<T>`         | An iterable iterator with `hasNext()` and `next()`. Once exhausted, later `next()` calls stay done.                                                                                    |
+| Type                       | Purpose                                                                                                                                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Callback<T, R, A>`        | A synchronous callback receiving a value, its index and the original collection as both argument and receiver.                                                                                                                 |
+| `Predicate<T, A>`          | A collection callback whose result is tested for truthiness.                                                                                                                                                                   |
+| `Target<T, A>`             | One literal value, literal wrapper or predicate for a single-target operation.                                                                                                                                                 |
+| `Targets<T, A>`            | One target or an ordered array of alternatives for an all-match operation.                                                                                                                                                     |
+| `Equality<T>`              | A pairwise comparison returning `boolean`, with no required receiver.                                                                                                                                                          |
+| `PropertyPath`             | A string path, direct number or symbol key, or readonly key array. Runtime checks validate the path syntax and contents.                                                                                                       |
+| `Literal<T>`               | The readonly wrapper returned by [`literal`](#literalvalue), exposing its original payload as [`value`](#literalvalue). Keep the original wrapper. A spread copy can satisfy this type while losing runtime recognition.       |
+| `KeyByOptions`             | The duplicate-key policy used by [`keyBy`](#keybyarray-keyselector-options): `error`, `first` or `last`.                                                                                                                       |
+| `DuplicateKeyError<K>`     | The error shape produced by [`keyBy`](#keybyarray-keyselector-options) under its error policy, including `code`, `key`, `index` and `firstIndex`.                                                                              |
+| `CollectionValue<A>`       | The element type represented by an array-like collection, or `never` for an unsupported type.                                                                                                                                  |
+| `CollectionCallback<A, R>` | A callback whose element, collection argument and receiver types come from its collection type.                                                                                                                                |
+| `OrderKey`                 | The primitive key types supported by default ordering, plus `null` and `undefined`.                                                                                                                                            |
+| `KeyComparator<K>`         | A numeric comparison of nonmissing selected keys, with no required receiver. Runtime checks require a finite result.                                                                                                           |
+| `OrderRule<T, K, A>`       | A rule with `select`, `order`, `nulls` and `compare`. Custom key types require a comparator; built-in key types can use default ordering.                                                                                      |
+| `Match<T>`                 | A matched `value` and its original numeric `index`.                                                                                                                                                                            |
+| `RangeIterator<T>`         | An iterable iterator with [`hasNext()`](#iteratorarray-fromindex-toindex-step) and [`next()`](#iteratorarray-fromindex-toindex-step). Once exhausted, later [`next()`](#iteratorarray-fromindex-toindex-step) calls stay done. |
 
 ### Narrowing and callbacks
 
-Inferred callable targets are checked as predicates even when the element type accepts broad object data, including direct mixed alternative lists. Known incompatible arguments fail compilation. Use [`literal`](#literalvalue) to wrap generic data as `literal(target)` when its type may be callable. Existing `Target<T>`/`Targets<T>` forwarding and explicit generic call shapes remain available; deliberately erased aliases and broad explicit generics retain their structural limitations.
+Inferred callable targets are checked as predicates even when the element type accepts broad object data, including direct mixed alternative lists. Known incompatible arguments fail compilation. Use [`literal`](#literalvalue) to wrap generic data as `literal(target)` when its type may be callable. Existing [`Target<T>`](#public-helper-types)/[`Targets<T>`](#public-helper-types) forwarding and explicit generic call shapes remain available; deliberately erased aliases and broad explicit generics retain their structural limitations.
 
 Type guards narrow [`find`](#findarray-target-fromindex), [`findLast`](#findlastarray-target-fromindex), [`findAll`](#findallarray-target-fromindex), [`filter`](#filterarray-fn), [`search`](#searcharray-target-fromindex), [`searchLast`](#searchlastarray-target-fromindex), [`searchAll`](#searchallarray-target-fromindex), and both results of [`partition`](#partitionarray-predicate): `[S[], Exclude<T, S>[]]`. A declared type predicate must describe both branches correctly; a test for only some members of a subtype (such as only small numbers) must not claim to identify the whole subtype. Ordinary truthy predicates retain conservative element types on both sides. Guard and ordinary query callbacks preserve the source collection type for their receiver and collection argument, including numeric-keyed records and unions. Saved source-specific predicates work as direct targets and within mixed alternative lists. Existing explicit generic calls remain supported.
 
@@ -2527,9 +2527,9 @@ Type guards narrow [`find`](#findarray-target-fromindex), [`findLast`](#findlast
 
 Mutation signatures reject readonly collection variables and typed arrays as targets. Appended, inserted, filled and replacement values cannot widen the element type inferred from the destination; callback and literal-wrapper replacements follow the same rule.
 
-Declarations reject ambiguous array-valued bulk scalars and bare callable replacement data where the runtime interprets those inputs as a value list or callback. To add one array-valued item, pass it to `append(destination, batch)` or wrap it in an outer array for `appendAll(destination, [batch])`. To store a function through an overloaded replacement slot, use [`literal(fn)`](#literalvalue). Always-literal bulk adders store a wrapper itself if you supply one as data.
+Declarations reject ambiguous array-valued bulk scalars and bare callable replacement data where the runtime interprets those inputs as a value list or callback. To add one array-valued item, pass it to [`append(destination, batch)`](#appendarray-values) or wrap it in an outer array for [`appendAll(destination, [batch])`](#appendallarray-values). To store a function through an overloaded replacement slot, use [`literal(fn)`](#literalvalue). Always-literal bulk adders store a wrapper itself if you supply one as data.
 
-For intentionally sparse data, include `undefined` in the element type where a hole can become a value. For example, use `const batch = new Array<number | undefined>(1)` and `const destination: (number | undefined)[] = []` before calling `appendAll(destination, batch)`. The destination has a present `undefined` item even though the source slot was absent.
+For intentionally sparse data, include `undefined` in the element type where a hole can become a value. For example, use `const batch = new Array<number | undefined>(1)` and `const destination: (number | undefined)[] = []` before calling [`appendAll(destination, batch)`](#appendallarray-values). The destination has a present `undefined` item even though the source slot was absent.
 
 [`asArray`](#asarrayvalues) preserves a single array argument unchanged, including its readonly or tuple type. A union of array and nonarray values reflects both possibilities: `number[] | null` returns `number[] | null[]`. Spreading a variable-length `number[][]` can supply exactly one array, so its result is `number[][] | number[]`. Fixed multi-argument tuples remain tuples. An `unknown` argument or a variable-length `unknown[]` spread may return a readonly array unchanged. Use `copy(asArray(value))` when you need a fresh mutable array.
 
@@ -2574,8 +2574,8 @@ Static creation checks can conservatively reject shapes they cannot prove safe; 
 
 A payload typed as `ArrayLike<T>` can be an actual nested array or an ordinary record: its inferred result therefore includes both flattened elements and the retained record. Broad object payloads use `unknown`; structurally array-like subtypes, including typed-array shapes, are conservatively widened as well. This does not change runtime array-only flattening. Ordinary scalar/record, readonly-array, optional-depth and union-depth inference is retained; structural typing cannot recover arbitrary erased refinements.
 
-`Equality<T>` returns `boolean`, so an accidentally async comparator or numeric ordering comparator is rejected. JavaScript runtime truthiness is unchanged for compatibility; no callback is awaited. Primitive literal wrappers retain narrow value types; object payloads are not made deeply readonly by inference.
+[`Equality<T>`](#public-helper-types) returns `boolean`, so an accidentally async comparator or numeric ordering comparator is rejected. JavaScript runtime truthiness is unchanged for compatibility; no callback is awaited. Primitive literal wrappers retain narrow value types; object payloads are not made deeply readonly by inference.
 
 ### Ordering rules
 
-For [`orderBy`](#orderbyarray-rules), up to six inline rules infer each custom comparator independently. Longer native-key lists are supported. For longer heterogeneous custom lists, use `OrderRule` to annotate each rule as `OrderRule<Item, Key>` and preserve the heterogeneous list as a readonly tuple (`as const`) so its selector and comparator remain paired.
+For [`orderBy`](#orderbyarray-rules), up to six inline rules infer each custom comparator independently. Longer native-key lists are supported. For longer heterogeneous custom lists, use [`OrderRule`](#public-helper-types) to annotate each rule as [`OrderRule<Item, Key>`](#public-helper-types) and preserve the heterogeneous list as a readonly tuple (`as const`) so its selector and comparator remain paired.

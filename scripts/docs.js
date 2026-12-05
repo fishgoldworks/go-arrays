@@ -95,25 +95,23 @@ function summary(reference, api) {
       );
     }
 
-    const escape = (text) => text.replace(/(?<!\\)\|/g, '\\|');
+    const forReadme = (text) => text.replace(/(?<!\\)\|/g, '\\|').replace(/\]\(#/g, '](docs/API.md#');
     let result = '—';
 
     if (typeof api[name] === 'function') {
       assert.match(entry.body, /\*\*Parameters\*\*/, 'Document parameters: ' + name);
       assert.match(entry.body, /\*\*Examples\*\*[\s\S]*\x60\x60\x60javascript/, 'Document examples: ' + name);
-      const returns = /\*\*Returns:\*\* \x60([^\x60]+)\x60 — ([^\n]+)/.exec(entry.body);
+      const returns = /\*\*Returns:\*\* (\x60[^\x60]+\x60|\[\x60[^\x60]+\x60\]\(#[^)]+\)) — ([^\n]+)/.exec(entry.body);
 
       assert.ok(returns, 'Document return contract: ' + name);
-      result = '**' + q + escape(returns[1]) + q + '**<br><br>' + escape(returns[2]);
+      result = '**' + forReadme(returns[1]) + '**<br><br>' + forReadme(returns[2]);
     } else {
       assert.match(entry.body, /\*\*Value:\*\*/, 'Document constant value: ' + name);
     }
 
     const anchor = links.find((h) => h.title.replace(/\x60/g, '') === entry.title).anchor;
 
-    table.push(
-      '| [' + q + entry.title + q + '](docs/API.md#' + anchor + ') | ' + escape(entry.purpose) + ' | ' + result + ' |'
-    );
+    table.push(`| [${q}${entry.title}${q}](docs/API.md#${anchor}) | ${forReadme(entry.purpose)} | ${result} |`);
   }
 
   for (const name of Object.keys(api)) assert.ok(used.has(name), 'Document public API: ' + name);
@@ -130,6 +128,12 @@ function render(template, metadata, api, reference) {
     NAME: metadata.name,
     LICENSE: metadata.license,
     NODE_ENGINE: consumerEngines.node,
+    NODE_MIN_VERSION: /^>=(\d+(?:\.\d+){0,2})$/
+      .exec(consumerEngines.node)?.[1]
+      .split('.')
+      .concat(['0', '0'])
+      .slice(0, 3)
+      .join('.'),
     API_COUNT: String(Object.keys(api).length),
     TYPESCRIPT_VERSION: metadata.devDependencies.typescript,
     CALLABLE_COUNT: String(Object.values(api).filter((value) => typeof value === 'function').length),

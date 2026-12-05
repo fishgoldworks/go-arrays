@@ -54,7 +54,7 @@ test('both documents are generated and checked without writes, including cross-d
     fs.writeFileSync(path.join(root, 'scripts/API.template.md'), reference);
     fs.writeFileSync(
       path.join(root, 'scripts/README.template.md'),
-      '# Fixture\n\n{{VERSION}} {{NODE_ENGINE}} {{API_COUNT}}\n\n## Contents\n\n{{TOC}}\n\n## API summary\n\n{{API_SUMMARY}}\n\n## Usage\n\nKeep authored prose.\n'
+      '# Fixture\n\n{{VERSION}} {{NODE_ENGINE}} {{NODE_MIN_VERSION}} {{API_COUNT}}\n\n## Contents\n\n{{TOC}}\n\n## API summary\n\n{{API_SUMMARY}}\n\n## Usage\n\nKeep authored prose.\n'
     );
     const run = (...args) =>
       spawnSync(process.execPath, ['scripts/docs.js', ...args], {
@@ -68,7 +68,7 @@ test('both documents are generated and checked without writes, including cross-d
     const file = path.join(root, 'README.md'),
       expected = fs.readFileSync(file, 'utf8');
 
-    assert.match(expected, /8\.2\.1 >=8\.0\.0 1/);
+    assert.match(expected, /8\.2\.1 >=8\.0\.0 8\.0\.0 1/);
     assert.match(expected, /docs\/API\.md#examplevalue/);
     assert.match(expected, /\[Usage\]\(#usage\)/);
     assert.match(expected, /Keep authored prose/);
